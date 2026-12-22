@@ -176,7 +176,7 @@ function ChemicalParameters(chemical_name::Union{String, Missing} = missing; fil
         return ChemicalParameters(
             chemical_name,
             first_nonmissing_parameter(molecular_weight, default_parameters.molecular_weight),
-            first_nonmissing_parameter(critical_temperature, default_parameters.molecular_weight),
+            first_nonmissing_parameter(critical_temperature, default_parameters.critical_temperature),
             first_nonmissing_parameter(critical_pressure, default_parameters.critical_pressure),
             first_nonmissing_parameter(acentric_factor, default_parameters.acentric_factor),
             first_nonmissing_parameter(characteristic_temperature, default_parameters.characteristic_temperature),
@@ -282,6 +282,9 @@ end
 # main call to initialize all of the data
 # todo maybe move this to the top of the file and see if tests still run
 function initialize_chemical_lookup()
+    for database in (ChemicalLookupHelper.CHEMICAL_PARAM_DB, ChemicalLookupHelper.PREOS_KIJ_DB, ChemicalLookupHelper.SLEOS_KIJ_DB)
+        include_dependency(joinpath(@__DIR__, database))  # recompile when the data changes
+    end
     create_csv_indexing_dict!(ChemicalNameToRowLookup, ChemicalLookupHelper.CHEMICAL_PARAM_DB, ChemicalLookupHelper.CHEM_NAME_COL)
     create_kij_dict_from_csv!(
         PRKijLookup, ChemicalLookupHelper.PREOS_KIJ_DB, 
