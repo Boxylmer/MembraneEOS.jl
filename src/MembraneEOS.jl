@@ -3,8 +3,6 @@ module MembraneEOS
     using MembraneBase: R_ATM_L_K_MOL
     using Measurements
     using CSV
-    import Clapeyron
-    using Clapeyron: SingleParam, PairParam
     using StaticArrays
     using LinearAlgebra
     using Roots
@@ -55,7 +53,6 @@ module MembraneEOS
     
     export strip_measurement_to_value
 
-    function __init__()
-        initialize_chemical_lookup()
-    end
+    # Runs while precompiling, so the databases aren't parsed again each time the package is loaded.
+    initialize_chemical_lookup()
 end

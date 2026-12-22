@@ -15,7 +15,7 @@ manual_methane = MembraneEOS.ChemicalParameters("CH4", critical_pressure=100.0)
 # otherwise, we can ask the constructor to go get missing values from the database, 
 # (also the name must come first, if it's going to be specified)
 manual_methane = MembraneEOS.ChemicalParameters("CH4", critical_pressure=100.0, fill_missing_with_database=true)
-@test !ismissing(manual_methane.critical_temperature)
+@test manual_methane.critical_temperature == methane.critical_temperature
 # but keep anything manually specified
 @test methane.critical_pressure != manual_methane.critical_pressure
 
